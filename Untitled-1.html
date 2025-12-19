@@ -1,0 +1,75 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const [liked, setLiked] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [dark, setDark] = useState(false);
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        padding: "20px",
+        fontFamily: "Arial",
+        background: dark ? "#1a1a1a" : "#f4f4f4",
+        color: dark ? "#fff" : "#000",
+        transition: "0.3s",
+      }}
+    >
+      <h1>Interactive Features Demo</h1>
+
+      {/* THEME TOGGLE */}
+      <button onClick={() => setDark(!dark)} style={{ marginBottom: "20px" }}>
+        Theme: {dark ? "Dark 🌙" : "Light ☀"}
+      </button>
+
+      <div
+        style={{
+          background: dark ? "#333" : "#fff",
+          padding: "20px",
+          borderRadius: "10px",
+          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
+        }}
+      >
+        <h2>Sample Item</h2>
+
+        {/* LIKE BUTTON */}
+        <button onClick={() => setLiked(!liked)}>
+          {liked ? "❤ Liked" : "🤍 Like"}
+        </button>
+
+        {/* MARK AS DONE / COMPLETED / PURCHASED / READ */}
+        <button
+          onClick={() => setCompleted(!completed)}
+          style={{ marginLeft: "10px" }}
+        >
+          {completed ? "✔ Completed" : "Mark as Done"}
+        </button>
+
+        {/* EXPAND / COLLAPSE DETAILS */}
+        <div style={{ marginTop: "15px" }}>
+          <button onClick={() => setDetailsOpen(!detailsOpen)}>
+            {detailsOpen ? "Hide Details ▲" : "Show Details ▼"}
+          </button>
+
+          {detailsOpen && (
+            <p style={{ marginTop: "10px" }}>
+              Here are some extra details about the item.
+            </p>
+          )}
+        </div>
+
+        {/* QUANTITY INCREMENT / DECREMENT */}
+        <div style={{ marginTop: "15px" }}>
+          <button onClick={() => setQuantity((q) => Math.max(1, q - 1))}>
+            −
+          </button>
+          <span style={{ margin: "0 10px" }}>{quantity}</span>
+          <button onClick={() => setQuantity((q) => q + 1)}>+</button>
+        </div>
+      </div>
+    </div>
+  );
+}
